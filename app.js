@@ -46,8 +46,7 @@ app.use('/auth', authRoutes);
 app.use(notFoundHandler);
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  mongoose.connect(process.env.MONGODB_URI)
+mongoose.connect(process.env.MONGODB_URI || process.env.DB_URI)
   .then(() => {
     console.log('Terhubung ke MongoDB');
     app.listen(PORT, () => console.log(`Server berjalan di http://localhost:${PORT}`));
@@ -56,4 +55,3 @@ app.listen(PORT, () => {
     console.error('Gagal terhubung:', err.message);
     process.exit(1);
   });
-});

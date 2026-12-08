@@ -27,13 +27,9 @@ exports.getAll = async (req, res) => {
   if (req.query.kota) {
     filter['alamat.kota'] = String(req.query.kota);
   }
-  const data = await Mahasiswa.find(filter).populate('prodiId');
-  res.json(data);
-};
-
   const page = angkaAman(req.query.page, 1, 1, Number.MAX_SAFE_INTEGER);
   const limit = angkaAman(req.query.limit, LIMIT_DEFAULT, 1, LIMIT_MAKS);
-    // Sorting: ?sort=nama (naik) atau ?sort=-nama (turun). Bawaan: terbaru dulu
+  // Sorting: ?sort=nama (naik) atau ?sort=-nama (turun). Bawaan: terbaru dulu
   const sortParam = String(req.query.sort || '-createdAt');
   const arah = sortParam.startsWith('-') ? -1 : 1;
   const sortField = sortParam.replace(/^-/, '');
@@ -50,6 +46,7 @@ exports.getAll = async (req, res) => {
   ]);
 
   res.json({ data, page, limit, total, totalPages: Math.ceil(total / limit) });
+};
 
 exports.getById = async (req, res) => {
   const data = await Mahasiswa.findById(req.params.id).populate('prodiId');

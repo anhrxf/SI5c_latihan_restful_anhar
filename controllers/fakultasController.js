@@ -1,21 +1,21 @@
-const fakultasModel = require('../models/fakultasModel');
+const Fakultas = require('../models/fakultasModel');
 const { errorHttp } = require('../middlewares/errorHandler');
 
-exports.getAll = (req, res) => {
-  res.json(fakultasModel.getAll());
-};
-
-exports.getById = (req, res, next) => {
-  const id = parseInt(req.params.id);
-  const data = fakultasModel.getById(id);
-  if (!data) return next(errorHttp(404, 'Fakultas tidak ditemukan'));
+exports.getAll = async (req, res) => {
+  const data = await Fakultas.find().sort({ nama: 1 });
   res.json(data);
 };
 
-exports.create = (req, res, next) => {
-  const { nama } = req.body;
-  if (!nama) return next(errorHttp(400, 'nama wajib diisi'));
+exports.getById = async (req, res) => {
+  const data = await Fakultas.findById(req.params.id);
+  if (!data) throw errorHttp(404, 'Fakultas tidak ditemukan');
+  res.json(data);
+};
 
-  const baru = fakultasModel.create({ nama });
+exports.create = async (req, res) => {
+  const { nama } = req.body;
+  if (!nama) throw errorHttp(400, 'nama wajib diisi');
+
+  const baru = await Fakultas.create({ nama });
   res.status(201).json(baru);
 };
